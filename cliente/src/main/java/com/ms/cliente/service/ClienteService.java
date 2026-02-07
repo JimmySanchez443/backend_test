@@ -1,4 +1,4 @@
 package com.ms.cliente.service;
 
-public class ClienteService {
+public interface ClienteService {
 }
