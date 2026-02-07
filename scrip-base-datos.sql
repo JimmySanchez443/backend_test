@@ -21,7 +21,7 @@ CREATE TABLE persona (
 CREATE TABLE public.cliente
 (
     id serial NOT NULL,
-    persona integer,
+    persona_id integer,
     contrasena text,
     estado boolean,
     PRIMARY KEY (id),
