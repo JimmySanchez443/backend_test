@@ -85,6 +85,7 @@ public class ClienteServiceImpl implements ClienteService {
     public ClienteDto obtenerCliente(Integer id) {
         Cliente cliente = clienteRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Cliente no encontrado"));
+        System.out.println("id " + cliente);
         return clienteMapper.toDto(cliente);    }
 
     @Override
