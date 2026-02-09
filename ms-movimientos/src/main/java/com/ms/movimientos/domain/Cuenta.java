@@ -14,7 +14,7 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "persona")
+@Table(name = "cuenta")
 public class Cuenta {
 
     @Id

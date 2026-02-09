@@ -24,9 +24,12 @@ public class CuentaServiceImpl implements CuentaService {
 
     @Override
     public CuentaDto crearCuneta(CuentaDto cuentaDto) {
+        System.out.println("entro aqui en valdiar cleinte");
+
         if (cuentaRepository.existsByNumeroCuenta(cuentaDto.getNumeroCuenta())) {
             throw new BusinessException("Ya existe una cuenta con ese número");
         }
+        System.out.println("2");
         clientesClient.validarClienteExiste(cuentaDto.getClienteId());
         Cuenta cuenta = cuentaMapper.toEntity(cuentaDto);
         switch (cuentaDto.getTipoCuenta()){
