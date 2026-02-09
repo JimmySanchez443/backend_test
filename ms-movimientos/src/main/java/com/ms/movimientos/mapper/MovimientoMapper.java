@@ -3,7 +3,9 @@ package com.ms.movimientos.mapper;
 import com.ms.movimientos.domain.Cuenta;
 import com.ms.movimientos.domain.Movimiento;
 import com.ms.movimientos.dto.MovimientoDto;
+import org.springframework.stereotype.Component;
 
+@Component
 public class MovimientoMapper {
 
     public MovimientoDto toDto(Movimiento entity) {

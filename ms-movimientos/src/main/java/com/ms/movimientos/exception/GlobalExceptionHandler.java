@@ -29,6 +29,17 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
     }
 
+    @ExceptionHandler(SaldoNoDisponibleException.class)
+    public ResponseEntity<ApiResponse<Object>> saldoNoDisponible(SaldoNoDisponibleException ex) {
+        ApiResponse<Object> body = ApiResponse.builder()
+                .exito(false)
+                .mensaje(ex.getMessage())
+                .datos(null)
+                .build();
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body); // o CONFLICT
+    }
+
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Object>> handleGeneral(Exception ex) {
         ApiResponse<Object> body = ApiResponse.builder()

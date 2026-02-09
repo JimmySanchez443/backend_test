@@ -18,7 +18,7 @@ public class CuentaController {
     public ResponseEntity<ApiResponse<CuentaDto>> crearCuenta(@RequestBody CuentaDto cuentaDto){
         CuentaDto resul = cuentaService
                 .crearCuneta(cuentaDto);
-        ApiResponse<CuentaDto> res = ApiResponse.   <CuentaDto>builder()
+        ApiResponse<CuentaDto> res = ApiResponse.<CuentaDto>builder()
                 .exito(Boolean.TRUE)
                 .mensaje("Cuenta creada")
                 .datos(resul)

@@ -11,6 +11,7 @@ import com.ms.movimientos.mapper.MovimientoMapper;
 import com.ms.movimientos.repository.CuentaRepository;
 import com.ms.movimientos.repository.MovimientoRepository;
 import com.ms.movimientos.service.MovimientoService;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -25,6 +26,8 @@ public class MovimientoServiceImpl implements MovimientoService {
     private final MovimientoRepository movimientoRepository;
     private final MovimientoMapper movimientoMapper;
 
+
+    @Transactional
     @Override
     public MovimientoDto crearUnMovimiento(MovimientoDto movimientoDto) {
 
@@ -45,6 +48,7 @@ public class MovimientoServiceImpl implements MovimientoService {
         BigDecimal nuevoSaldo = saldoBase.add(valor);
 
         if (nuevoSaldo.compareTo(BigDecimal.ZERO) < 0) {
+            System.out.println("entro");
             throw new SaldoNoDisponibleException("Saldo no disponible");
         }
 
